@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // รูปตัวอย่างชั่วคราวจาก supabase/seed.sql
+    remotePatterns: [{ protocol: "https", hostname: "placehold.co" }],
+  },
   turbopack: {
     rules: {
       "*.css": {
