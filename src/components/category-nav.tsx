@@ -41,7 +41,12 @@ export function CategoryNav({ categories }: { categories: Category[] }) {
   useEffect(() => {
     const list = listRef.current;
     const link = list?.querySelector<HTMLElement>("[aria-current]");
-    if (!list || !link || list.scrollWidth <= list.clientWidth) return;
+    if (!list || list.scrollWidth <= list.clientWidth) return;
+    // ยังไม่ถึงหมวดแรก (อยู่บนสุดของหน้า) ให้แถบกลับไปเริ่มต้น
+    if (!link) {
+      list.scrollLeft = 0;
+      return;
+    }
     const offset =
       link.getBoundingClientRect().left - list.getBoundingClientRect().left;
     list.scrollLeft += offset - (list.clientWidth - link.offsetWidth) / 2;
