@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const storeName = "ร้านค้าออนไลน์";
+const storeName = "ShopVibe";
 const description =
   "เสื้อผ้า กระเป๋า ของใช้ในบ้าน เครื่องเขียน และอุปกรณ์ไอที";
 
